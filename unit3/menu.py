@@ -1,5 +1,5 @@
 from data import characters
-from datafuncs import load_characters, save_characters
+from datafuncs import load_characters, add_character, save_characters
 
 owned_characters = load_characters()
 
@@ -25,13 +25,18 @@ while True:
 
     if len(matches) == 1:
         for name in matches:
+            if name in owned_characters:
+                print(f"Error: {name} is already in the saved characters.")
+                continue
+
             print(f"{name} is in the list.")
             while True:
                 constellation = input("Enter their constellation (0 through 6): ").strip()
                 if constellation in ("0", "1", "2", "3", "4", "5", "6"):
-                    characters[name]["owned"] = int(constellation)
-                    owned_characters[name] = {"owned": int(constellation)}
-                    save_characters(owned_characters)
+                    try:
+                        add_character(owned_characters, name, constellation)
+                    except ValueError as error:
+                        print(f"Error: {error}")
                     break
                 print("Please enter a number from 0 through 6.")
     else:
