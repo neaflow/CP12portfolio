@@ -1,0 +1,1 @@
+For this project, I used GPT-6.1 Terra to fetch the list of characters from Genshin Impact and write it into data.py, because that's a very tedious manual process. 
