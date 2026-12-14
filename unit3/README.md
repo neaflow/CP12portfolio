@@ -23,7 +23,8 @@ run menu.py in this directory
 1. Build best teams from my owned characters
 2. Confirm before deleting
 3. Best next characters to pull for algorithm
-4. Honkai: Star Rail edition
+4. GUI version
+5. Honkai: Star Rail edition
 
 ## AI
 For this project, I used GPT-6.1 Terra to fetch the list of characters from Genshin Impact and write it into data.py, because that's a very tedious manual process. It generated using a webfetch the rest of dictionary of all the characters once i designed the dictionary's skeleton with just one entry.
