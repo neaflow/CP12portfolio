@@ -1,9 +1,13 @@
 from data import characters
-from datafuncs import load_characters, addedit_character
+from datafuncs import load_characters, addedit_character, delete_character
 
 owned_characters = load_characters()
 
 while True:
+    if owned_characters == "corrupted":
+        print("The characters.json file is corrupted.")
+        break
+    print("You own: " + str(len(owned_characters)) + " characters.")
     character_name = input("Enter a Genshin character to add/edit (or 'show', 'delete', or 'quit'): ").strip()
     if character_name.lower() == "quit":
         break
@@ -14,12 +18,25 @@ while True:
         else:
             print("No characters owned yet.")
         continue
+    
+
+
     if character_name.lower() == "delete":
         del_name = input("Enter the name of the character to delete: ").strip()
-        if del_name in owned_characters:
-            del owned_characters[del_name]
-            print(f"{del_name} has been deleted.")
-        else:
+        # print(del_name)
+        # print(owned_characters.keys())
+        foundchar=False
+        for char in owned_characters.keys():
+            # print(char)
+            # print(character_name)
+            # print(del_name)
+            if del_name.lower() == char.lower():
+                delete_character(owned_characters, char)
+                print(f"{del_name} has been deleted.")
+                foundchar=True
+                break
+        # if del_name.lower() in owned_characters:
+        if not foundchar:
             print(f"{del_name} is not in the list.")
         continue
 
