@@ -1,10 +1,10 @@
 from data import characters
-from datafuncs import load_characters, add_character, save_characters
+from datafuncs import load_characters, addedit_character
 
 owned_characters = load_characters()
 
 while True:
-    character_name = input("Enter a genshin character (or 'show' or 'quit'): ").strip()
+    character_name = input("Enter a Genshin character to add/edit (or 'show', 'delete', or 'quit'): ").strip()
     if character_name.lower() == "quit":
         break
     if character_name.lower() == "show":
@@ -13,6 +13,14 @@ while True:
                 print(f"{name}: constellation {details['owned']}")
         else:
             print("No characters owned yet.")
+        continue
+    if character_name.lower() == "delete":
+        del_name = input("Enter the name of the character to delete: ").strip()
+        if del_name in owned_characters:
+            del owned_characters[del_name]
+            print(f"{del_name} has been deleted.")
+        else:
+            print(f"{del_name} is not in the list.")
         continue
 
     matches = []
@@ -25,18 +33,14 @@ while True:
 
     if len(matches) == 1:
         for name in matches:
-            if name in owned_characters:
-                print(f"Error: {name} is already in the saved characters.")
-                continue
-
             print(f"{name} is in the list.")
+            prompt = "Enter their constellation (0 through 6): "
+            if name in owned_characters:
+                prompt = "Enter their new constellation (0 through 6): "
             while True:
-                constellation = input("Enter their constellation (0 through 6): ").strip()
+                constellation = input(prompt).strip()
                 if constellation in ("0", "1", "2", "3", "4", "5", "6"):
-                    try:
-                        add_character(owned_characters, name, constellation)
-                    except ValueError as error:
-                        print(f"Error: {error}")
+                    addedit_character(owned_characters, name, constellation)
                     break
                 print("Please enter a number from 0 through 6.")
     else:

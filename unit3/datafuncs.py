@@ -17,10 +17,6 @@ def save_characters(characters):
         json.dump(characters, file, indent=2)
 
 
-def add_character(characters, name, constellation):
-    """Add a character once; raise ValueError if it is already owned."""
-    if name in characters:
-        raise ValueError(f"{name} is already in the saved characters.")
-
+def addedit_character(characters, name, constellation):
     characters[name] = {"owned": int(constellation)}
     save_characters(characters)
